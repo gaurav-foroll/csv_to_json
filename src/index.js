@@ -1,5 +1,5 @@
 
-
+import { performance } from 'node:perf_hooks';
 import * as readline from 'node:readline/promises';
 import { config } from "dotenv";
 import { createReadStream, createWriteStream } from "fs";
@@ -8,6 +8,7 @@ import { PrismaClient } from '@prisma/client';
 
 config();
 
+// prisma orm to deal with query and connecting postgres
 const prisma = new PrismaClient();
 const csvPath = process.env.CSV_PATH ?? "../data/temp.csv";
 const jsonOutput = "../data/output.json";
@@ -15,7 +16,9 @@ const jsonOutput = "../data/output.json";
 
 async function csvToJson(csvFilePath, jsonFilePath) {
 
-    const stream = createReadStream(csvFilePath);
+    const stream = createReadStream(csvFilePath); // streams are used to read input instead of loading entire dataset in memory
+
+    // by default the buffer holds 6k kb irrespective of \n or line ends inorder to buffer the stream properly realine is used
     const r1 = readline.createInterface({
         input: stream,
         crlfDelay: Infinity
@@ -23,10 +26,11 @@ async function csvToJson(csvFilePath, jsonFilePath) {
 
     let headers
 
-    const batch = [];
+    const batch = []; // this will hold the array of data to be inserted
     const batch_size = 1000; //batches are used to reduce network calls made to the database
 
     const outputStream = createWriteStream(jsonFilePath);
+    // output stream to generate json file while inserting the data in db this ensures that the data is handled in single pass 
 
     outputStream.write('[\n');
 
@@ -69,12 +73,15 @@ async function csvToJson(csvFilePath, jsonFilePath) {
         isFirst = false;
 
 
+        // if batch length exceeds batch size then push the data in db
         if(batch.length>=batch_size){
             await prisma.user.createMany({data:batch});
             batch.length = 0;
         }
         
     }
+
+    // handling last batch of data if it does not exceed batch size 
 
     if(batch.length> 0 ){
             await prisma.user.createMany({data:batch});
@@ -88,7 +95,7 @@ async function csvToJson(csvFilePath, jsonFilePath) {
 }
 
 
-
+// function to calculate age distribution
 async function calculateAgeDist() {
 
     const totalUsers = await prisma.user.count();
@@ -115,13 +122,19 @@ async function calculateAgeDist() {
 }
 
 
+// to measure total time taken by program
+const start = performance.now();
 
 csvToJson(csvPath, jsonOutput)
   .then(async () => {
+    const end = performance.now();
+    console.log(`Total Execution Time: ${(end - start).toFixed(2)} ms`);
     await prisma.$disconnect();
   })
   .catch(async (err) => {
+    const end = performance.now();
     console.error("Error:", err);
+    console.log(`Total Execution Time (failed): ${(end - start).toFixed(2)} ms`);
     await prisma.$disconnect();
     process.exit(1);
   });
