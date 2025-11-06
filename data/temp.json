@@ -1,0 +1,145 @@
+[
+{
+    "name": "John Doe",
+    "age": 28,
+    "address": {
+        "line1": "123 Elm St",
+        "line2": "Apt 4B",
+        "city": "Springfield",
+        "state": "IL"
+    },
+    "additional_info": {
+        "gender": "M"
+    }
+},
+{
+    "name": "Jane Smith",
+    "age": 34,
+    "address": {
+        "line1": "456 Oak St",
+        "line2": "Unit 3A",
+        "city": "Metropolis",
+        "state": "NY"
+    },
+    "additional_info": {
+        "gender": "F"
+    }
+},
+{
+    "name": "Michael Johnson",
+    "age": 40,
+    "address": {
+        "line1": "789 Pine Ave",
+        "line2": "Suite 202",
+        "city": "Denver",
+        "state": "CO"
+    },
+    "additional_info": {
+        "gender": "M"
+    }
+},
+{
+    "name": "Emily Brown",
+    "age": 26,
+    "address": {
+        "line1": "321 Maple Rd",
+        "line2": "Floor 2",
+        "city": "Seattle",
+        "state": "WA"
+    },
+    "additional_info": {
+        "gender": "F"
+    }
+},
+{
+    "name": "Chris Wilson",
+    "age": 45,
+    "address": {
+        "line1": "654 Cedar Blvd",
+        "line2": "Apt 5C",
+        "city": "Portland",
+        "state": "OR"
+    },
+    "additional_info": {
+        "gender": "M"
+    }
+},
+{
+    "name": "Ashley Martinez",
+    "age": 29,
+    "address": {
+        "line1": "987 Birch Ln",
+        "line2": "Unit 1",
+        "city": "Miami",
+        "state": "FL"
+    },
+    "additional_info": {
+        "gender": "F"
+    }
+},
+{
+    "name": "David Anderson",
+    "age": 53,
+    "address": {
+        "line1": "147 Walnut Dr",
+        "line2": "Suite 300",
+        "city": "Chicago",
+        "state": "IL"
+    },
+    "additional_info": {
+        "gender": "M"
+    }
+},
+{
+    "name": "Olivia Thomas",
+    "age": 22,
+    "address": {
+        "line1": "258 Redwood St",
+        "line2": "Apt 8F",
+        "city": "Austin",
+        "state": "TX"
+    },
+    "additional_info": {
+        "gender": "F"
+    }
+},
+{
+    "name": "James Taylor",
+    "age": 31,
+    "address": {
+        "line1": "369 Aspen Ct",
+        "line2": "Unit 12",
+        "city": "San Diego",
+        "state": "CA"
+    },
+    "additional_info": {
+        "gender": "M"
+    }
+},
+{
+    "name": "Sophia Harris",
+    "age": 27,
+    "address": {
+        "line1": "741 Fir Ave",
+        "line2": "Floor 5",
+        "city": "Los Angeles",
+        "state": "CA"
+    },
+    "additional_info": {
+        "gender": "F"
+    }
+},
+{
+    "name": "Unknown Unknown",
+    "age": 0,
+    "address": {
+        "line1": "",
+        "line2": "",
+        "city": "",
+        "state": ""
+    },
+    "additional_info": {
+        "gender": "unspecified"
+    }
+}
+]

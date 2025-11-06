@@ -1,0 +1,12 @@
+name.firstName,name.lastName,age,address.line1,address.line2,address.city,address.state,gender
+John,Doe,28,123 Elm St,Apt 4B,Springfield,IL,M
+Jane,Smith,34,456 Oak St,Unit 3A,Metropolis,NY,F
+Michael,Johnson,40,789 Pine Ave,Suite 202,Denver,CO,M
+Emily,Brown,26,321 Maple Rd,Floor 2,Seattle,WA,F
+Chris,Wilson,45,654 Cedar Blvd,Apt 5C,Portland,OR,M
+Ashley,Martinez,29,987 Birch Ln,Unit 1,Miami,FL,F
+David,Anderson,53,147 Walnut Dr,Suite 300,Chicago,IL,M
+Olivia,Thomas,22,258 Redwood St,Apt 8F,Austin,TX,F
+James,Taylor,31,369 Aspen Ct,Unit 12,San Diego,CA,M
+Sophia,Harris,27,741 Fir Ave,Floor 5,Los Angeles,CA,F
+
