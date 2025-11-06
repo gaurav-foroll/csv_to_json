@@ -99,10 +99,10 @@ async function calculateAgeDist() {
     }
 
     const ageGroups = [
-        { label: "< 20", condition: { lt: 20 } },
+        { label: "< 20    ", condition: { lt: 20 } },
         { label: "20 to 40", condition: { gte: 20, lt: 40 } },
         { label: "40 to 60", condition: { gte: 40, lt: 60 } },
-        { label: "> 60", condition: { gte: 60 } }
+        { label: "> 60    ", condition: { gte: 60 } }
     ];
 
     console.log("\nAge-Group % Distribution:");
